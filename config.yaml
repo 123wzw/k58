@@ -1,0 +1,53 @@
+server:
+  port: 8080
+  webhook_path: /webhook
+
+github:
+  secret: ""
+  token: ""
+  api_base_url: "https://api.github.com"
+
+auto_fix:
+  enabled: false
+  create_pr: true
+  branch_prefix: "fix/dependencies-"
+  commit_message: "fix: add missing dependencies"
+  pr_title: "Auto-fix: Add missing dependencies"
+  pr_body: |
+    This PR was automatically generated to fix undeclared dependency violations.
+    
+    **Changes:**
+    - Added missing dependencies to dependency files
+    
+    Please review and merge if appropriate.
+
+prometheus:
+  metrics_path: /metrics
+
+languages:
+  python:
+    enabled: true
+    default_version: ">=1.0.0"
+    dependency_files:
+      - requirements.txt
+      - setup.py
+      - pyproject.toml
+    import_patterns:
+      - ^import\s+(\w+)
+      - ^from\s+(\w+)\s+import
+  nodejs:
+    enabled: true
+    default_version: "^1.0.0"
+    dependency_files:
+      - package.json
+    import_patterns:
+      - require\(['"]([^'"]+)['"]
+      - from\s+['"]([^'"]+)['"]
+      - import\s+.*?from\s+['"]([^'"]+)['"]
+  go:
+    enabled: true
+    default_version: "latest"
+    dependency_files:
+      - go.mod
+    import_patterns:
+      - ^\s*"([^"]+)"
